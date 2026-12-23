@@ -21,22 +21,30 @@ export default function App() {
   const add = (key) => {
     if (totalWidth([...beads, key]) > MAX_LENGTH)
       return setMessage('The bracelet is full. Remove a bead first.')
+    if ([...beads, key].filter((k) => getBead(k).body).length > 3)
+      return setMessage('You can add up to 3 charms.')
     setMessage('')
     setBeads([...beads, key])
   }
 
   const threeRef = useRef(null)
+  const restRef = useRef(null)
+  const [shake, setShake] = useState(0)
   const [image, setImage] = useState('')
 
   // redraw the image when the design is finalized or the name changes
   useEffect(() => {
-    if (done) setImage(makeImage(threeRef.current.get(), { beads, wire, name }))
+    if (!done) return
+    restRef.current()
+    setImage(makeImage(threeRef.current.get(), { beads, wire, name }))
   }, [done, name, beads, wire])
 
   return (
     <main>
       <section className="preview">
-        <Preview beads={beads} wire={wire} threeRef={threeRef} />
+        <Preview beads={beads} wire={wire} threeRef={threeRef}
+          shake={shake} restRef={restRef} />
+        <button className="shake" onClick={() => setShake(shake + 1)}>Shake</button>
       </section>
 
       <section className="panel">

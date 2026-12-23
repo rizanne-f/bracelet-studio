@@ -39,3 +39,6 @@ input[type='color'] { width: 40px; height: 36px; padding: 2px; border-radius: 10
 
 .result { width: 100%; margin: 12px 0; border: 2px solid #f0b4c4; border-radius: 12px; }
 a.primary { padding: 8px 14px; border-radius: 20px; text-decoration: none; }
+
+.preview { position: relative; }
+.shake { position: absolute; left: 16px; bottom: 16px; }

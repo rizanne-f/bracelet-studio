@@ -1,16 +1,11 @@
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls, Environment, Lightformer } from '@react-three/drei'
-import Bead from './Bead'
+import Beads from './Beads.jsx'
+import { R } from './physics'
 import Wire from './Wire'
 import Clasp from './Clasp'
-import { getBead, totalWidth } from './beads'
 
-const R = 2.4
-
-export default function Preview({ beads, wire, threeRef }) {
-  let used = 0
-  const total = totalWidth(beads)
-
+export default function Preview({ beads, wire, threeRef, shake, restRef }) {
   return (
     <Canvas camera={{ position: [0, -0.5, 9], fov: 45 }}
       onCreated={(three) => { threeRef.current = three }}>
@@ -26,19 +21,7 @@ export default function Preview({ beads, wire, threeRef }) {
         <Wire radius={R} color={wire} />
         <Clasp position={[0, R, 0]} color={wire} />
 
-        {beads.map((key, i) => {
-          const bead = getBead(key)
-          // centre of this bead, measured along the bottom of the ring
-          const offset = used + bead.width / 2 - total / 2
-          used += bead.width
-          const angle = -Math.PI / 2 + offset / R
-          return (
-            <group key={i} position={[R * Math.cos(angle), R * Math.sin(angle), 0]}
-              rotation={[0, 0, angle + Math.PI / 2]}>
-              <Bead bead={bead} />
-            </group>
-          )
-        })}
+        <Beads beads={beads} shake={shake} restRef={restRef} />
       </group>
       <OrbitControls enablePan={false} minDistance={5} maxDistance={14} />
     </Canvas>

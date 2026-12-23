@@ -8,9 +8,9 @@ export const BEADS = {
   bow: { name: 'Bow horizontal', type: 'bow', color: '#f7a8c4', width: 1.25 },
   symbol: { name: 'Heart', type: 'cube', text: '♥', color: '#f0258a', width: 0.56 },
   letter: { name: 'Letter', type: 'cube', color: '#222222', width: 0.56 },
-  heart: { name: 'Metal heart with bow', type: 'heart', color: '#c9ccd1', metal: true, width: 0.3 },
-  star: { name: 'Star metal', type: 'star', color: '#c9ccd1', metal: true, width: 0.3 },
-  flower: { name: 'Clear star', type: 'flower', color: '#ffffff', clear: true, width: 0.3 }
+  heart: { name: 'Metal heart with bow', type: 'heart', body: 1.0, color: '#c9ccd1', metal: true, width: 0.3 },
+  star: { name: 'Star metal', type: 'star', body: 0.85, color: '#c9ccd1', metal: true, width: 0.3 },
+  flower: { name: 'Clear star', type: 'flower', body: 2.2, color: '#ffffff', clear: true, width: 0.3 }
 }
 
 export const WIRES = { Pink: '#f0b4c4', White: '#eeeeee' }
