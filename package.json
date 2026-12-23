@@ -1,0 +1,4 @@
+{ "name": "bracelet-studio", "private": true,
+  "scripts": {
+    "install:all": "npm i --prefix client",
+    "client": "npm run dev --prefix client" } }
